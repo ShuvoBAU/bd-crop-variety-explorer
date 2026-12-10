@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bangladesh Crop Variety Explorer</title>
+  <meta name="description" content="Release details, pedigree, season-wise yield and special traits of crop varieties released in Bangladesh, grouped by CGIAR and non-CGIAR origin.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 30V13' stroke='%232f6b3a' stroke-width='2.4' stroke-linecap='round'/%3E%3Cpath d='M16 16C9 16 5 11 5 4c7 0 11 5 11 12zM16 21c6 0 10-4 11-10-6 0-10 4-11 10z' fill='%232f6b3a'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">Bangladesh stocktake</p>
+      <h1>Crop Variety Explorer</h1>
+      <p class="lede">Pick a crop, choose CGIAR or non-CGIAR, then a variety to see its release details, pedigree, season-wise performance and special traits.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="picker" aria-label="Choose a variety">
+      <div class="step">
+        <label class="step-label" for="crop"><span class="num">1</span>Crop</label>
+        <select id="crop"></select>
+      </div>
+
+      <fieldset class="step" id="cg-step" disabled>
+        <legend class="step-label"><span class="num">2</span>CGIAR link</legend>
+        <div class="seg">
+          <label class="seg-opt">
+            <input type="radio" name="cg" value="cgiar">
+            <span><span class="seg-name">CGIAR</span> <span class="count" data-count="cgiar"></span></span>
+          </label>
+          <label class="seg-opt">
+            <input type="radio" name="cg" value="non">
+            <span><span class="seg-name">Non&#8209;CGIAR</span> <span class="count" data-count="non"></span></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <div class="step">
+        <label class="step-label" for="variety"><span class="num">3</span><span id="variety-word">Variety</span></label>
+        <div class="variety-pick">
+          <input id="filter" type="search" placeholder="Filter by name" autocomplete="off" aria-label="Filter the variety list by name" disabled>
+          <select id="variety" disabled></select>
+        </div>
+      </div>
+    </section>
+
+    <section id="detail" class="detail" aria-live="polite"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Data: <span id="source"></span>. Fields left blank have no information in the source sheet. CGIAR = the sheet names a CGIAR centre in its "CGIAR / Name of the institute" column.</p>
+      <p>Draft data, last built <span id="built"></span>.</p>
+    </div>
+  </footer>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
